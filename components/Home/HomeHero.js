@@ -32,11 +32,11 @@ const HomeHero = () => {
 
                 <div className="visual">
                     <figure className="main">
-                        <img src="/images/home/hero-securite.webp" alt={tx({ fr: 'Centre de supervision de la sécurité informatique', en: 'IT security operations centre', ar: 'مركز مراقبة الأمن المعلوماتي' })} width="1600" height="914" fetchpriority="high" />
+                        <img src="/images/home/hero-vert.webp" alt={tx({ fr: 'Flux de lumière verte, symbole de connectivité haut débit', en: 'Streams of green light symbolising high-speed connectivity', ar: 'تدفقات ضوء خضراء ترمز إلى الاتصال عالي السرعة' })} width="1332" height="749" fetchpriority="high" />
                     </figure>
                     <figure className="side">
-                        <img src="/images/home/solaire.webp" alt={tx({ fr: 'Panneaux solaires et indicateurs de production', en: 'Solar panels and production indicators', ar: 'ألواح شمسية ومؤشرات الإنتاج' })} width="612" height="408" />
-                        <figcaption>{tx({ fr: 'Énergie solaire', en: 'Solar energy', ar: 'الطاقة الشمسية' })}</figcaption>
+                        <img src="/images/home/energie-installation.webp" alt={tx({ fr: 'Technicien testant une armoire électrique', en: 'Technician testing an electrical cabinet', ar: 'فني يختبر لوحة كهربائية' })} width="1074" height="806" />
+                        <figcaption>{tx({ fr: 'Énergie et installation', en: 'Energy & installation', ar: 'الطاقة والتركيب' })}</figcaption>
                     </figure>
                 </div>
             </div>

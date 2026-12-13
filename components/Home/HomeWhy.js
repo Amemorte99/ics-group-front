@@ -21,7 +21,7 @@ const HomeWhy = () => {
         <section className="why" aria-labelledby="why-title">
             <div className="wrap">
                 <figure>
-                    <img src="/images/home/equipe.webp" alt={tx({ fr: 'Équipe au travail autour de plans et de panneaux solaires', en: 'Team working around plans and solar panels', ar: 'فريق يعمل حول المخططات والألواح الشمسية' })} width="612" height="408" loading="lazy" />
+                    <img src="/images/home/professionnels.webp" alt={tx({ fr: 'Deux professionnels consultent une tablette dans un hall d’entreprise', en: 'Two professionals reviewing a tablet in a company lobby', ar: 'محترفان يراجعان جهازًا لوحيًا في ردهة شركة' })} width="1170" height="780" loading="lazy" />
                 </figure>
                 <div className="txt">
                     <h2 id="why-title">{tx({ fr: 'Un partenaire qui reste après la mise en service', en: 'A partner that stays after go-live', ar: 'شريك يبقى بعد التشغيل' })}</h2>
