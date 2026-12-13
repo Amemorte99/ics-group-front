@@ -1,97 +1,80 @@
 import React from 'react';
 import Link from 'next/link';
 import { useI18n } from '../../lib/i18n';
+import { CONTACT } from '../../lib/site';
+
+const whatsappUrl = `https://wa.me/${CONTACT.phone.replace(/\D/g, '')}`;
 
 const HomeHero = () => {
     const { tx } = useI18n();
-    const chips = [
-        { icon: 'fas fa-shield-alt', label: { fr: 'Cybersécurité', en: 'Cybersecurity', ar: 'الأمن السيبراني' } },
-        { icon: 'fas fa-solar-panel', label: { fr: 'Énergie solaire', en: 'Solar energy', ar: 'الطاقة الشمسية' } },
-        { icon: 'fas fa-code', label: { fr: 'Web & mobile', en: 'Web & mobile', ar: 'ويب وجوال' } },
-    ];
     return (
-        <section className="hh">
-            <div className="hh-bg" aria-hidden="true"><span className="g1" /><span className="g2" /></div>
-            <div className="hh-wrap">
-                <div className="hh-text">
-                    <span className="hh-tag">
-                        <i className="dot" />
-                        {tx({ fr: 'Tchad · France · International', en: 'Chad · France · Worldwide', ar: 'تشاد · فرنسا · حول العالم' })}
-                    </span>
-                    <h1>
-                        {tx({ fr: 'Des solutions ', en: 'Smart solutions ', ar: 'حلول ' })}
-                        <strong>{tx({ fr: 'sûres', en: 'secure', ar: 'آمنة' })}</strong>
-                        {tx({ fr: ' et ', en: ' and ', ar: ' و' })}
-                        <em>{tx({ fr: 'durables', en: 'sustainable', ar: 'مستدامة' })}</em>
-                        <br />
-                        {tx({ fr: 'pour votre croissance', en: 'for your growth', ar: 'لنمو أعمالكم' })}
-                    </h1>
-                    <p>
-                        {tx({
-                            fr: 'Cybersécurité, énergie solaire, réseaux et développement digital : ICS GROUPE accompagne entreprises et institutions de A à Z.',
-                            en: 'Cybersecurity, solar energy, networks and digital development: ICS GROUPE supports businesses and institutions end to end.',
-                            ar: 'الأمن السيبراني والطاقة الشمسية والشبكات والتطوير الرقمي: ترافق ICS GROUPE الشركات والمؤسسات من الفكرة إلى التنفيذ.',
-                        })}
-                    </p>
-                    <div className="hh-actions">
-                        <Link href="/contact"><a className="hh-btn primary">{tx({ fr: 'Démarrer un projet', en: 'Start a project', ar: 'ابدأ مشروعك' })}</a></Link>
-                        <Link href="/services"><a className="hh-btn ghost">{tx({ fr: 'Découvrir nos services', en: 'Explore our services', ar: 'اكتشف خدماتنا' })}</a></Link>
+        <section className="hero" aria-labelledby="hero-title">
+            <div className="wrap">
+                <div className="copy">
+                    <p className="kicker">{tx({ fr: "N'Djamena · Paris · à distance partout dans le monde", en: "N'Djamena · Paris · remote worldwide", ar: 'إنجامينا · باريس · عن بُعد حول العالم' })}</p>
+                    <h1 id="hero-title">{tx({ fr: 'Protégez, alimentez et connectez votre entreprise.', en: 'Protect, power and connect your business.', ar: 'احموا شركتكم وزوّدوها بالطاقة واربطوها بالعالم.' })}</h1>
+                    <p className="lead">{tx({
+                        fr: 'ICS GROUPE conçoit et installe vos solutions de cybersécurité, d’énergie solaire et de réseaux, au Tchad, en France et à l’international.',
+                        en: 'ICS GROUPE designs and installs cybersecurity, solar energy and network solutions in Chad, France and worldwide.',
+                        ar: 'تصمّم ICS GROUPE وتركّب حلول الأمن السيبراني والطاقة الشمسية والشبكات في تشاد وفرنسا وحول العالم.',
+                    })}</p>
+                    <div className="actions">
+                        <Link href="/contact"><a className="btn primary">{tx({ fr: 'Demander un devis gratuit', en: 'Get a free quote', ar: 'اطلب عرض سعر مجاني' })}</a></Link>
+                        <Link href="/services"><a className="btn ghost">{tx({ fr: 'Voir nos services', en: 'See our services', ar: 'تصفّح خدماتنا' })}</a></Link>
                     </div>
-                    <ul className="hh-chips">
-                        {chips.map((c) => (
-                            <li key={c.icon}><i className={c.icon} aria-hidden="true" />{tx(c.label)}</li>
-                        ))}
-                    </ul>
+                    <p className="direct">
+                        {tx({ fr: 'Une question ? ', en: 'A question? ', ar: 'لديكم سؤال؟ ' })}
+                        <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} dir="ltr">{CONTACT.phone}</a>
+                        {' · '}
+                        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    </p>
                 </div>
 
-                <div className="hh-visual">
-                    <div className="hh-card">
-                        <img src="/images/services/cybersecurite.webp" alt={tx({ fr: 'ICS GROUPE, solutions numériques et énergétiques', en: 'ICS GROUPE, digital and energy solutions', ar: 'ICS GROUPE، حلول رقمية وطاقية' })} width="640" height="480" />
-                    </div>
-                    <div className="hh-float f1"><b>12+</b><span>{tx({ fr: "ans d'expérience", en: 'years of experience', ar: 'سنة من الخبرة' })}</span></div>
-                    <div className="hh-float f2"><b>98%</b><span>{tx({ fr: 'clients satisfaits', en: 'satisfied clients', ar: 'عملاء راضون' })}</span></div>
+                <div className="visual">
+                    <figure className="main">
+                        <img src="/images/home/hero-securite.webp" alt={tx({ fr: 'Centre de supervision de la sécurité informatique', en: 'IT security operations centre', ar: 'مركز مراقبة الأمن المعلوماتي' })} width="1600" height="914" fetchpriority="high" />
+                    </figure>
+                    <figure className="side">
+                        <img src="/images/home/solaire.webp" alt={tx({ fr: 'Panneaux solaires et indicateurs de production', en: 'Solar panels and production indicators', ar: 'ألواح شمسية ومؤشرات الإنتاج' })} width="612" height="408" />
+                        <figcaption>{tx({ fr: 'Énergie solaire', en: 'Solar energy', ar: 'الطاقة الشمسية' })}</figcaption>
+                    </figure>
                 </div>
             </div>
-            <svg className="hh-cut" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 1440,0 1440,80" fill="#fff" /></svg>
 
             <style jsx>{`
-                .hh { position: relative; background: linear-gradient(135deg, #06140b 0%, #0b2415 55%, #123d22 100%); color: #fff; overflow: hidden; padding: 150px 0 130px; }
-                .hh-bg span { position: absolute; border-radius: 50%; filter: blur(90px); }
-                .g1 { width: 420px; height: 420px; background: rgba(76,175,80,.35); top: -120px; right: -80px; }
-                .g2 { width: 320px; height: 320px; background: rgba(129,199,132,.18); bottom: -100px; left: -60px; }
-                .hh-wrap { position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-                .hh-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; padding: 7px 16px; border-radius: 40px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
-                .dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; box-shadow: 0 0 0 4px rgba(76,175,80,.25); }
-                h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.12; font-weight: 300; margin: 22px 0 18px; color: #fff; }
-                h1 strong { font-weight: 800; color: #fff; }
-                h1 em { font-style: normal; font-weight: 800; color: #66d36b; }
-                p { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.78); max-width: 540px; margin: 0 0 30px; }
-                .hh-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-                .hh-btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 30px; border-radius: 60px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .25s, box-shadow .25s, background .25s; }
-                .hh-btn.primary { background: #4CAF50; color: #fff; box-shadow: 0 10px 30px rgba(76,175,80,.4); }
-                .hh-btn.primary:hover { background: #43a047; transform: translateY(-3px); }
-                .hh-btn.ghost { color: #fff; border: 2px solid rgba(255,255,255,.35); }
-                .hh-btn.ghost:hover { background: rgba(255,255,255,.1); transform: translateY(-3px); }
-                .hh-chips { list-style: none; padding: 0; margin: 34px 0 0; display: flex; flex-wrap: wrap; gap: 22px; }
-                .hh-chips li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(255,255,255,.85); }
-                .hh-chips i { color: #66d36b; }
-                .hh-visual { position: relative; }
-                .hh-card { border-radius: 28px; padding: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 70px rgba(0,0,0,.45); backdrop-filter: blur(6px); }
-                .hh-card img { width: 100%; height: auto; display: block; border-radius: 18px; }
-                .hh-float { position: absolute; background: #fff; color: #0b2415; border-radius: 18px; padding: 14px 20px; box-shadow: 0 18px 40px rgba(0,0,0,.35); display: flex; flex-direction: column; animation: hhf 5s ease-in-out infinite; }
-                .hh-float b { font-size: 28px; line-height: 1; color: #2e7d32; }
-                .hh-float span { font-size: 12px; color: #4b5563; margin-top: 4px; }
-                .f1 { left: -22px; bottom: 36px; }
-                .f2 { right: -14px; top: 28px; animation-delay: 1.5s; }
-                .hh-cut { position: absolute; bottom: -1px; left: 0; width: 100%; height: 70px; display: block; }
-                @keyframes hhf { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+                .hero { background: #0B2A1A; color: #fff; padding: 176px 0 104px; position: relative; overflow: hidden; }
+                .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 80% at 85% 20%, rgba(34,197,94,.22), transparent 70%); pointer-events: none; }
+                .wrap { position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+                .kicker { font-size: 14px; color: #9ADBB0; margin: 0 0 18px; letter-spacing: .01em; }
+                h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px; color: #fff; text-wrap: balance; }
+                .lead { font-size: 18px; line-height: 1.65; color: #D3E6DA; max-width: 520px; margin: 0 0 32px; }
+                .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+                .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: 10px; font-size: 16px; font-weight: 700; text-decoration: none; transition: background .2s, transform .2s, border-color .2s; }
+                .btn.primary { background: #22C55E; color: #062313; }
+                .btn.primary:hover { background: #4ADE80; transform: translateY(-2px); }
+                .btn.ghost { color: #fff; border: 1.5px solid rgba(255,255,255,.45); }
+                .btn.ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+                .btn:focus-visible, .direct a:focus-visible { outline: 3px solid #F5A100; outline-offset: 3px; }
+                .direct { margin: 22px 0 0; font-size: 15px; color: #BBD6C5; }
+                .direct a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+                .visual { position: relative; padding-bottom: 44px; }
+                .main { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.45); aspect-ratio: 16 / 10; background: #0F3D26; }
+                .main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+                .side { position: absolute; left: -28px; bottom: 0; width: 44%; margin: 0; border-radius: 16px; overflow: hidden; border: 5px solid #0B2A1A; box-shadow: 0 20px 44px rgba(0,0,0,.45); background: #0F3D26; }
+                .side img { width: 100%; height: auto; display: block; aspect-ratio: 3 / 2; object-fit: cover; }
+                .side figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 10px; font-size: 13px; font-weight: 700; background: linear-gradient(transparent, rgba(5,22,13,.9)); }
+                /* Une seule séquence d'entrée au chargement */
+                .copy > *, .main, .side { animation: in .7s cubic-bezier(.2,.7,.2,1) both; }
+                .copy > :nth-child(2) { animation-delay: .08s; } .copy > :nth-child(3) { animation-delay: .16s; } .copy > :nth-child(4) { animation-delay: .24s; } .copy > :nth-child(5) { animation-delay: .32s; }
+                .main { animation-delay: .15s; } .side { animation-delay: .4s; }
+                @keyframes in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
                 @media (max-width: 900px) {
-                    .hh { padding: 120px 0 100px; }
-                    .hh-wrap { grid-template-columns: 1fr; gap: 40px; }
-                    .f1 { left: 8px; } .f2 { right: 8px; }
+                    .hero { padding: 148px 0 64px; }
+                    .wrap { grid-template-columns: 1fr; gap: 40px; }
+                    .side { left: 12px; }
                 }
-                @media (max-width: 480px) { .hh-btn { width: 100%; } }
-                @media (prefers-reduced-motion: reduce) { .hh-float { animation: none; } }
+                @media (max-width: 480px) { .btn { width: 100%; } .lead { font-size: 17px; } }
+                @media (prefers-reduced-motion: reduce) { .copy > *, .main, .side { animation: none; } }
             `}</style>
         </section>
     );

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { portfolioApi } from '../../utils/api';
 import { useI18n } from '../../lib/i18n';
 
-const PortfolioContent = ({ limit }) => {
+const PortfolioContent = ({ limit, hideWhenEmpty = false }) => {
   const { tx, locale } = useI18n();
   const [filter, setFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
@@ -165,6 +165,8 @@ const PortfolioContent = ({ limit }) => {
   const getMainImage = (project) => {
     return project.image || project.images?.[0] || '/images/placeholder.png';
   };
+
+  if (hideWhenEmpty && !loading && projects.length === 0) return null;
 
   if (loading) {
     return (

@@ -2,15 +2,15 @@
 import React, { Component } from 'react';
 import SEO from '../components/SEO';
 import { I18nContext } from '../lib/i18n';
-import Link from 'next/link';
 import Navbar from '../components/Layouts/Navbar';
 import HomeHero from '../components/Home/HomeHero';
 import HomeStats from '../components/Home/HomeStats';
 import HomeServices from '../components/Home/HomeServices';
 import HomeWhy from '../components/Home/HomeWhy';
 import HomeCTA from '../components/Home/HomeCTA';
+import WhatsAppButton from '../components/Home/WhatsAppButton';
+import HomeProcess from '../components/Home/HomeProcess';
 import CustomersFeedback from '../components/Common/CustomersFeedback';
-import PartnerContent from '../components/Common/PartnerContent';
 import BlogCard from '../components/Common/BlogCard';
 import Footer from '../components/Layouts/Footer';
 import Rates from '../components/Rates/Rates';
@@ -34,36 +34,25 @@ class Index extends Component {
                 {/* ============================================
                     CONTENU DE LA PAGE
                     ============================================ */}
+                <a className="skip-link" href="#contenu">{tx({ fr: 'Aller au contenu', en: 'Skip to content', ar: 'انتقل إلى المحتوى' })}</a>
                 <Navbar />
+                <main id="contenu">
 
                 <HomeHero />
                 <HomeStats />
                 <HomeServices />
                 <HomeWhy />
+                <HomeProcess />
 
-                {/* Réalisations */}
-                <section aria-labelledby="portfolio-title">
-                    <h2 id="portfolio-title" className="sr-only">{tx({ fr: 'Nos réalisations', en: 'Our projects', ar: 'أعمالنا' })}</h2>
-                    <PortfolioContent limit={6} />
-                    <div className="portfolio-cta">
-                        <Link href="/portfolio">
-                            <a className="btn-outline">
-                                {tx({ fr: 'Voir tout notre portfolio', en: 'See our full portfolio', ar: 'عرض معرض أعمالنا كاملًا' })}
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                </svg>
-                            </a>
-                        </Link>
-                    </div>
-                </section>
+                {/* Réalisations (masquées s'il n'y en a pas) */}
+                <PortfolioContent limit={6} hideWhenEmpty />
 
                 {/* Témoignages (masqués s'il n'y en a pas) */}
                 <CustomersFeedback />
 
-                {/* Partenaires */}
-                <PartnerContent />
-
                 <HomeCTA />
+                </main>
+                <WhatsAppButton />
 
                 <Footer />
 
@@ -161,6 +150,9 @@ class Index extends Component {
                     /* ============================================
                        SR-ONLY - Accessibilité
                     ============================================ */
+                    .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 2000; background: #fff; color: #0B2A1A; padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+                    .skip-link:focus { left: 8px; outline: 3px solid #F5A100; }
+
                     .sr-only {
                         position: absolute !important;
                         width: 1px !important;
