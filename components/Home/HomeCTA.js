@@ -33,7 +33,7 @@ const HomeCTA = () => {
             </div>
             <style jsx>{`
                 .cta { background: #fff; padding: 72px 24px 88px; }
-                .box { max-width: 1200px; margin: 0 auto; background: #0B2A1A; color: #fff; border-radius: 24px; padding: 48px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+                .box { max-width: 1200px; margin: 0 auto; background: linear-gradient(90deg, #0B2A1A 35%, rgba(11,42,26,.78) 100%), url('/images/home/monde.webp') center / cover no-repeat, #0B2A1A; color: #fff; border-radius: 24px; padding: 48px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
                 h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; color: #fff; }
                 p { margin: 0 0 18px; font-size: 17px; line-height: 1.6; color: #C6DDCF; max-width: 440px; }
                 .form { color: #4ADE80; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
