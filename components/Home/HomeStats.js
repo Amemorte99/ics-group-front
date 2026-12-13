@@ -2,26 +2,28 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../../lib/i18n';
 
 const STATS = [
-    { value: 150, suffix: '+', c: ['#00c853', '#22e07a'], label: { fr: 'Clients accompagnés', en: 'Clients supported', ar: 'عميل رافقناه' } },
-    { value: 98, suffix: '%', c: ['#ff8a00', '#ffb020'], label: { fr: 'Taux de satisfaction', en: 'Satisfaction rate', ar: 'نسبة الرضا' } },
-    { value: 12, suffix: '+', c: ['#00b8a9', '#14d8c4'], label: { fr: "Années d'expérience", en: 'Years of experience', ar: 'سنة من الخبرة' } },
-    { value: 3, suffix: '', c: ['#7cb500', '#c6ff3d'], label: { fr: 'Continents desservis', en: 'Continents served', ar: 'قارات نخدمها' } },
+    { value: 12, suffix: '+', label: { fr: "ans d'expérience", en: 'years of experience', ar: 'سنة من الخبرة' } },
+    { value: 150, suffix: '+', label: { fr: 'clients accompagnés', en: 'clients supported', ar: 'عميل رافقناه' } },
+    { value: 98, suffix: ' %', label: { fr: 'de clients satisfaits', en: 'client satisfaction', ar: 'نسبة رضا العملاء' } },
+    { value: 3, suffix: '', label: { fr: 'continents desservis', en: 'continents served', ar: 'قارات نخدمها' } },
 ];
 
-const Counter = ({ to, suffix, run }) => {
-    const [n, setN] = useState(0);
+const Counter = ({ to, run }) => {
+    const [n, setN] = useState(to);
     useEffect(() => {
         if (!run) return undefined;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
         let raf; const start = performance.now();
         const tick = (now) => {
-            const p = Math.min((now - start) / 1400, 1);
+            const p = Math.min((now - start) / 1200, 1);
             setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
             if (p < 1) raf = requestAnimationFrame(tick);
         };
+        setN(0);
         raf = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(raf);
     }, [run, to]);
-    return <>{run ? n : to}{suffix}</>;
+    return <>{n}</>;
 };
 
 const HomeStats = () => {
@@ -30,34 +32,28 @@ const HomeStats = () => {
     const [run, setRun] = useState(false);
     useEffect(() => {
         const el = ref.current;
-        if (!el || typeof IntersectionObserver === 'undefined') { setRun(true); return undefined; }
-        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setRun(true); io.disconnect(); } }, { threshold: 0.3 });
+        if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setRun(true); io.disconnect(); } }, { threshold: 0.4 });
         io.observe(el);
         return () => io.disconnect();
     }, []);
     return (
-        <section className="hs" ref={ref}>
-            <div className="hs-grid">
+        <section className="band" ref={ref} aria-label={tx({ fr: 'ICS GROUPE en chiffres', en: 'ICS GROUPE in numbers', ar: 'ICS GROUPE بالأرقام' })}>
+            <dl>
                 {STATS.map((s) => (
-                    <div className="hs-item" key={s.suffix + s.value} style={{ '--c1': s.c[0], '--c2': s.c[1] }}>
-                        <b><Counter to={s.value} suffix={s.suffix} run={run} /></b>
-                        <span>{tx(s.label)}</span>
+                    <div key={s.value}>
+                        <dt><Counter to={s.value} run={run} />{s.suffix}</dt>
+                        <dd>{tx(s.label)}</dd>
                     </div>
                 ))}
-            </div>
+            </dl>
             <style jsx>{`
-                .hs { margin-top: -60px; position: relative; z-index: 2; padding: 0 24px; }
-                .hs-grid { max-width: 1100px; margin: 0 auto; background: #fff; border-radius: 24px; box-shadow: 0 20px 60px rgba(11,36,21,.14); display: grid; grid-template-columns: repeat(4, 1fr); padding: 30px 10px; }
-                .hs-item { text-align: center; padding: 6px 12px; border-inline-end: 1px solid #e8f0e9; }
-                .hs-item:last-child { border-inline-end: 0; }
-                b { display: block; font-size: clamp(30px, 4vw, 46px); font-weight: 800; line-height: 1.1; background: linear-gradient(135deg, var(--c1), var(--c2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-                .hs-item::after { content: ''; display: block; width: 36px; height: 4px; border-radius: 4px; margin: 10px auto 0; background: linear-gradient(90deg, var(--c1), var(--c2)); }
-                .hs-item { transition: transform .3s; } .hs-item:hover { transform: translateY(-4px); }
-                span { font-size: 14px; color: #4b5563; }
-                @media (max-width: 700px) {
-                    .hs-grid { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
-                    .hs-item:nth-child(2) { border-inline-end: 0; }
-                }
+                .band { background: #EAF6EE; border-bottom: 1px solid #D5EDDC; }
+                dl { max-width: 1200px; margin: 0 auto; padding: 36px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+                dl > div { padding-inline-start: 18px; border-inline-start: 3px solid #22C55E; }
+                dt { font-size: clamp(30px, 3.6vw, 42px); font-weight: 800; color: #0B2A1A; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+                dd { margin: 4px 0 0; font-size: 15px; color: #44554D; }
+                @media (max-width: 700px) { dl { grid-template-columns: repeat(2, 1fr); padding: 28px 16px; } }
             `}</style>
         </section>
     );
