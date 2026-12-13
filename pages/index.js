@@ -9,6 +9,8 @@ import HomeStats from '../components/Home/HomeStats';
 import HomeServices from '../components/Home/HomeServices';
 import HomeWhy from '../components/Home/HomeWhy';
 import HomeCTA from '../components/Home/HomeCTA';
+import HomeMarquee from '../components/Home/HomeMarquee';
+import HomeProcess from '../components/Home/HomeProcess';
 import CustomersFeedback from '../components/Common/CustomersFeedback';
 import PartnerContent from '../components/Common/PartnerContent';
 import BlogCard from '../components/Common/BlogCard';
@@ -38,8 +40,10 @@ class Index extends Component {
 
                 <HomeHero />
                 <HomeStats />
+                <HomeMarquee />
                 <HomeServices />
                 <HomeWhy />
+                <HomeProcess />
 
                 {/* Réalisations */}
                 <section aria-labelledby="portfolio-title">

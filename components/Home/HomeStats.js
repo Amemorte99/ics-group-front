@@ -2,10 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../../lib/i18n';
 
 const STATS = [
-    { value: 150, suffix: '+', label: { fr: 'Clients accompagnés', en: 'Clients supported', ar: 'عميل رافقناه' } },
-    { value: 98, suffix: '%', label: { fr: 'Taux de satisfaction', en: 'Satisfaction rate', ar: 'نسبة الرضا' } },
-    { value: 12, suffix: '+', label: { fr: "Années d'expérience", en: 'Years of experience', ar: 'سنة من الخبرة' } },
-    { value: 3, suffix: '', label: { fr: 'Continents desservis', en: 'Continents served', ar: 'قارات نخدمها' } },
+    { value: 150, suffix: '+', c: ['#00c853', '#22e07a'], label: { fr: 'Clients accompagnés', en: 'Clients supported', ar: 'عميل رافقناه' } },
+    { value: 98, suffix: '%', c: ['#ff8a00', '#ffb020'], label: { fr: 'Taux de satisfaction', en: 'Satisfaction rate', ar: 'نسبة الرضا' } },
+    { value: 12, suffix: '+', c: ['#00b8a9', '#14d8c4'], label: { fr: "Années d'expérience", en: 'Years of experience', ar: 'سنة من الخبرة' } },
+    { value: 3, suffix: '', c: ['#7cb500', '#c6ff3d'], label: { fr: 'Continents desservis', en: 'Continents served', ar: 'قارات نخدمها' } },
 ];
 
 const Counter = ({ to, suffix, run }) => {
@@ -39,7 +39,7 @@ const HomeStats = () => {
         <section className="hs" ref={ref}>
             <div className="hs-grid">
                 {STATS.map((s) => (
-                    <div className="hs-item" key={s.suffix + s.value}>
+                    <div className="hs-item" key={s.suffix + s.value} style={{ '--c1': s.c[0], '--c2': s.c[1] }}>
                         <b><Counter to={s.value} suffix={s.suffix} run={run} /></b>
                         <span>{tx(s.label)}</span>
                     </div>
@@ -50,7 +50,9 @@ const HomeStats = () => {
                 .hs-grid { max-width: 1100px; margin: 0 auto; background: #fff; border-radius: 24px; box-shadow: 0 20px 60px rgba(11,36,21,.14); display: grid; grid-template-columns: repeat(4, 1fr); padding: 30px 10px; }
                 .hs-item { text-align: center; padding: 6px 12px; border-inline-end: 1px solid #e8f0e9; }
                 .hs-item:last-child { border-inline-end: 0; }
-                b { display: block; font-size: clamp(30px, 4vw, 44px); font-weight: 800; color: #2e7d32; line-height: 1.1; }
+                b { display: block; font-size: clamp(30px, 4vw, 46px); font-weight: 800; line-height: 1.1; background: linear-gradient(135deg, var(--c1), var(--c2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+                .hs-item::after { content: ''; display: block; width: 36px; height: 4px; border-radius: 4px; margin: 10px auto 0; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+                .hs-item { transition: transform .3s; } .hs-item:hover { transform: translateY(-4px); }
                 span { font-size: 14px; color: #4b5563; }
                 @media (max-width: 700px) {
                     .hs-grid { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
