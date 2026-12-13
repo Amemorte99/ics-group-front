@@ -122,11 +122,11 @@ class PartnerContent extends Component {
                     <div className="section-header">
                         <div className="header-badge">
                             <span className="badge-dot"></span>
-                            {tx({ fr: 'Nos partenaires', en: 'Our partners', ar: 'شركاؤنا' })}
+                            {tx({ fr: 'Nos clients', en: 'Our clients', ar: 'عملاؤنا' })}
                         </div>
                         <h2 className="section-title">
-                            {tx({ fr: 'Des partenaires de confiance', en: 'Trusted partners', ar: 'شركاء موثوقون' })}<br />
-                            {tx({ fr: 'pour votre', en: 'for your', ar: 'من أجل' })} <span className="highlight">{tx({ fr: 'réussite', en: 'success', ar: 'نجاحكم' })}</span>
+                            {tx({ fr: 'Des entreprises qui nous', en: 'Companies that', ar: 'شركات تضع' })}<br />
+                            <span className="highlight">{tx({ fr: 'font confiance', en: 'trust us', ar: 'ثقتها فينا' })}</span>
                         </h2>
                         <div className="section-divider">
                             <span className="divider-line"></span>
@@ -135,16 +135,16 @@ class PartnerContent extends Component {
                         </div>
                         <p className="section-description">
                             {tx({
-                                fr: 'ICS GROUPE collabore avec des leaders mondiaux en cybersécurité, réseaux, énergies renouvelables et technologies pour vous offrir les meilleures solutions innovantes et certifiées.',
-                                en: 'ICS GROUPE works with world leaders in cybersecurity, networks, renewable energy and technology to offer you the best innovative, certified solutions.',
-                                ar: 'تتعاون ICS GROUPE مع رواد عالميين في الأمن السيبراني والشبكات والطاقات المتجددة والتكنولوجيا لتقدم لكم أفضل الحلول المبتكرة والمعتمدة.',
+                                fr: 'Des organisations au Tchad nous confient leurs projets de réseaux, d\'énergie et de sécurité.',
+                                en: 'Organizations in Chad trust us with their network, energy and security projects.',
+                                ar: 'مؤسسات في تشاد تثق بنا في مشاريع الشبكات والطاقة والأمن.',
                             })}
                         </p>
                     </div>
 
                     {/* Grille partenaires */}
                     <div className="partners-grid">
-                        {partners.map((partner) => (
+                        {partners.filter((partner) => partner.logo.startsWith('/')).map((partner) => (
                             <div key={partner.id} className="partner-card">
                                 <a 
                                     href={partner.website} 
@@ -169,57 +169,6 @@ class PartnerContent extends Component {
                                 </a>
                             </div>
                         ))}
-                    </div>
-
-                    {/* Stats */}
-                    <div className="stats-section">
-                        <div className="stats-container">
-                            <div className="stat-item">
-                                <div className="stat-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" strokeLinecap="round"/>
-                                        <circle cx="9" cy="7" r="4"/>
-                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" strokeLinecap="round"/>
-                                        <path d="M16 3.13a4 4 0 0 1 0 7.75" strokeLinecap="round"/>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <span className="stat-number">12+</span>
-                                    <span className="stat-label">{tx({ fr: 'Partenaires actifs', en: 'Active partners', ar: 'شركاء نشطون' })}</span>
-                                </div>
-                            </div>
-
-                            <div className="stat-divider"></div>
-
-                            <div className="stat-item">
-                                <div className="stat-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                        <circle cx="12" cy="12" r="10"/>
-                                        <line x1="2" y1="12" x2="22" y2="12"/>
-                                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <span className="stat-number">8</span>
-                                    <span className="stat-label">{tx({ fr: 'Pays représentés', en: 'Countries represented', ar: 'دول ممثَّلة' })}</span>
-                                </div>
-                            </div>
-
-                            <div className="stat-divider"></div>
-
-                            <div className="stat-item">
-                                <div className="stat-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                        <circle cx="12" cy="12" r="10"/>
-                                        <polyline points="12 6 12 12 16 14"/>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <span className="stat-number">10+</span>
-                                    <span className="stat-label">{tx({ fr: 'Années de collaboration', en: 'Years of collaboration', ar: 'سنوات من التعاون' })}</span>
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
                     {/* CTA Partenaire */}

@@ -33,7 +33,7 @@ const services = [
   },
   {
     slug: "cybersecurite",
-    icon: "fa-shield-halved",
+    icon: "fa-shield-alt",
     title: { fr: "Cybersécurité", en: "Cybersecurity", ar: "الأمن السيبراني" },
     caption: {
       fr: "Protégez votre entreprise contre les menaces numériques",

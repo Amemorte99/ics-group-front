@@ -20,13 +20,7 @@ class TeamMember extends Component {
                         <div className="col-lg-3 col-md-6 col-sm-6">
                             <div className="single-team-member">
                                 <div className="member-image">
-                                    <img src="https://thumbs.dreamstime.com/b/black-man-portrait-smile-laptop-desk-startup-construction-business-research-office-african-architect-entrepreneur-324169249.jpg" alt="KOI-SONN MANE MANA" />
-
-                                    <ul className="social">
-                                        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-linkedin-in"></i></a></li>
-                                        <li><a href="https://twitter.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-twitter"></i></a></li>
-                                        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-facebook-f"></i></a></li>
-                                    </ul>
+                                    <div className="member-avatar" aria-hidden="true">KS</div>
                                 </div>
 
                                 <div className="member-content">
@@ -40,13 +34,7 @@ class TeamMember extends Component {
                         <div className="col-lg-3 col-md-6 col-sm-6">
                             <div className="single-team-member">
                                 <div className="member-image">
-                                    <img src="https://www.shutterstock.com/image-photo/top-africanamerican-tax-advisor-smiling-600nw-2479011323.jpg" alt="Abdelfara" />
-
-                                    <ul className="social">
-                                        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-linkedin-in"></i></a></li>
-                                        <li><a href="https://twitter.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-twitter"></i></a></li>
-                                        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-facebook-f"></i></a></li>
-                                    </ul>
+                                    <div className="member-avatar" aria-hidden="true">A</div>
                                 </div>
 
                                 <div className="member-content">
@@ -60,13 +48,7 @@ class TeamMember extends Component {
                         <div className="col-lg-3 col-md-6 col-sm-6">
                             <div className="single-team-member">
                                 <div className="member-image">
-                                    <img src="https://img.freepik.com/premium-photo/portrait-african-american-man-as-software-engineer-looking-camera-while-posing-workplace-wi_236854-44703.jpg" alt="Adam Hagar" />
-
-                                    <ul className="social">
-                                        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-linkedin-in"></i></a></li>
-                                        <li><a href="https://twitter.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-twitter"></i></a></li>
-                                        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-facebook-f"></i></a></li>
-                                    </ul>
+                                    <div className="member-avatar" aria-hidden="true">AH</div>
                                 </div>
 
                                 <div className="member-content">
@@ -80,13 +62,7 @@ class TeamMember extends Component {
                         <div className="col-lg-3 col-md-6 col-sm-6">
                             <div className="single-team-member">
                                 <div className="member-image">
-                                    <img src="https://thumbs.dreamstime.com/b/network-engineer-working-server-room-portrait-33910040.jpg" alt="Frank" />
-
-                                    <ul className="social">
-                                        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-linkedin-in"></i></a></li>
-                                        <li><a href="https://twitter.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-twitter"></i></a></li>
-                                        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i className="fab fa-facebook-f"></i></a></li>
-                                    </ul>
+                                    <div className="member-avatar" aria-hidden="true">F</div>
                                 </div>
 
                                 <div className="member-content">
@@ -97,6 +73,9 @@ class TeamMember extends Component {
                         </div>
                     </div>
                 </div>
+            <style jsx>{`
+                    .member-avatar { display:flex; align-items:center; justify-content:center; height:200px; background:linear-gradient(135deg,#0b2a1a,#0f7a36); color:#fff; font-size:56px; font-weight:800; letter-spacing:2px; border-radius:8px 8px 0 0; }
+                `}</style>
             </section>
         );
     }

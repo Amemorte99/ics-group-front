@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import ServiceLayout from './ServiceLayout';
 import { useI18n } from '../../lib/i18n';
 import servicePages from '../../data/servicePages';
+import SERVICE_PHOTOS from '../../lib/servicePhotos';
 
 // **mot** -> <strong>mot</strong>
 const rich = (text) =>
@@ -41,7 +42,7 @@ const ServiceDetail = ({ slug, title, caption }) => {
           </div>
 
           <div className="col-lg-6">
-            <img src={page.image} alt={tx(page.alt)} className="img-fluid rounded shadow" loading="lazy" width="800" height="600" />
+            <img src={SERVICE_PHOTOS[slug] || page.image} alt={tx(page.alt)} className="img-fluid rounded shadow" loading="lazy" width="800" height="600" />
           </div>
         </div>
       </section>

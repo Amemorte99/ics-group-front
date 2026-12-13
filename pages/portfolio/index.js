@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '../../components/Layouts/Navbar';
 import Footer from '../../components/Layouts/Footer';
+import PageBannerContent from '../../components/Common/PageBannerContent';
 import PortfolioContent from '../../components/portfolio/PortfolioContent';
 import { useI18n } from '../../lib/i18n';
 
@@ -91,156 +92,11 @@ const PortfolioPage = () => {
       {/* ============================================
           HERO CINÉMATIQUE
           ============================================ */}
-      <section className="hero-cinematic">
-        <div className="hero-background">
-          <div className="hero-particles">
-            <span className="particle p1"></span>
-            <span className="particle p2"></span>
-            <span className="particle p3"></span>
-            <span className="particle p4"></span>
-            <span className="particle p5"></span>
-            <span className="particle p6"></span>
-          </div>
-          <div className="hero-glow g1"></div>
-          <div className="hero-glow g2"></div>
-          <div className="hero-gradient"></div>
-        </div>
-        
-        <div className="container">
-          <div className="hero-grid">
-            <div className="hero-content">
-              <div className="hero-badge animate-on-scroll">
-                <span className="badge-dot"></span>
-                <span className="badge-text">{tx({ fr: 'Notre excellence en images', en: 'Our excellence in pictures', ar: 'تميزنا بالصور' })}</span>
-                <span className="badge-pulse"></span>
-              </div>
-              
-              {/* H1 optimisé avec mots-clés */}
-              <h1 className="hero-title animate-on-scroll">
-                <span className="title-line">{tx({ fr: 'Nos', en: 'Our', ar: 'أعمالنا' })}</span>
-                <span className="title-highlight">{tx({ fr: 'réalisations en Afrique', en: 'projects in Africa', ar: 'في أفريقيا' })}</span>
-              </h1>
-              
-              {/* Description enrichie avec mots-clés et statistiques */}
-              <p className="hero-subtitle animate-on-scroll">
-                {tx({
-                  fr: "ICS GROUPE, c'est 150+ projets réalisés en cybersécurité, énergies renouvelables et développement digital au Tchad et en Afrique. Découvrez comment nous accompagnons nos clients vers l'excellence.",
-                  en: 'ICS GROUPE means 150+ projects delivered in cybersecurity, renewable energy and digital development in Chad and across Africa. See how we help our clients reach excellence.',
-                  ar: 'ICS GROUPE تعني أكثر من 150 مشروعًا أُنجز في الأمن السيبراني والطاقات المتجددة والتطوير الرقمي في تشاد وأفريقيا. اكتشفوا كيف نرافق عملاءنا نحو التميز.',
-                })}
-              </p>
-
-              <div className="hero-stats animate-on-scroll" ref={statsRef}>
-                <div className="stat-item">
-                  <span className="stat-number" data-count="150" data-suffix="+">0+</span>
-                  <span className="stat-label">
-                    <Link href="#portfolio-grid" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      {tx({ fr: 'Projets réalisés →', en: 'Projects delivered →', ar: 'مشاريع منجزة ←' })}
-                    </Link>
-                  </span>
-                </div>
-                <div className="stat-divider"></div>
-                <div className="stat-item">
-                  <span className="stat-number" data-count="98" data-suffix="%">0%</span>
-                  <span className="stat-label">{tx({ fr: 'Taux de satisfaction', en: 'Satisfaction rate', ar: 'نسبة الرضا' })}</span>
-                </div>
-                <div className="stat-divider"></div>
-                <div className="stat-item">
-                  <span className="stat-number" data-count="12" data-suffix={tx({ fr: ' ans', en: ' years', ar: ' سنة' })}>0</span>
-                  <span className="stat-label">{tx({ fr: "D'expérience", en: 'Of experience', ar: 'من الخبرة' })}</span>
-                </div>
-              </div>
-
-              <div className="hero-actions animate-on-scroll">
-                <Link href="#portfolio-grid">
-                  <span className="btn-primary">
-                    {tx({ fr: 'Voir nos projets', en: 'See our projects', ar: 'شاهدوا مشاريعنا' })}
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </span>
-                </Link>
-                <Link href="/contact">
-                  <span className="btn-secondary">{tx({ fr: 'Discuter de votre projet', en: 'Discuss your project', ar: 'ناقشوا مشروعكم' })}</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* ===== VISUAL ===== */}
-            <div className="hero-visual animate-on-scroll">
-              <div className="visual-grid">
-                <div className="visual-card vc1">
-                  <Image unoptimized 
-                    src="/images/icons/cybersecurity.svg" 
-                    alt={tx({ fr: 'Cybersécurité - expertise ICS GROUPE', en: 'Cybersecurity - ICS GROUPE expertise', ar: 'الأمن السيبراني - خبرة ICS GROUPE' })} 
-                    width={40} 
-                    height={40}
-                    className="vc-icon"
-                  />
-                  <span className="vc-label">{tx({ fr: 'Cybersécurité', en: 'Cybersecurity', ar: 'الأمن السيبراني' })}</span>
-                </div>
-                <div className="visual-card vc2">
-                  <Image unoptimized 
-                    src="/images/icons/solar.svg" 
-                    alt={tx({ fr: 'Énergie solaire - solutions ICS GROUPE', en: 'Solar energy - ICS GROUPE solutions', ar: 'الطاقة الشمسية - حلول ICS GROUPE' })} 
-                    width={40} 
-                    height={40}
-                    className="vc-icon"
-                  />
-                  <span className="vc-label">{tx({ fr: 'Énergie', en: 'Energy', ar: 'الطاقة' })}</span>
-                </div>
-                <div className="visual-card vc3">
-                  <Image unoptimized 
-                    src="/images/icons/web.svg" 
-                    alt={tx({ fr: 'Développement web - agence digitale ICS GROUPE', en: 'Web development - ICS GROUPE digital agency', ar: 'تطوير الويب - وكالة ICS GROUPE الرقمية' })} 
-                    width={40} 
-                    height={40}
-                    className="vc-icon"
-                  />
-                  <span className="vc-label">{tx({ fr: 'Web', en: 'Web', ar: 'الويب' })}</span>
-                </div>
-                <div className="visual-card vc4">
-                  <Image unoptimized 
-                    src="/images/icons/mobile.svg" 
-                    alt={tx({ fr: 'Applications mobiles - développement ICS GROUPE', en: 'Mobile apps - ICS GROUPE development', ar: 'تطبيقات الجوال - تطوير ICS GROUPE' })} 
-                    width={40} 
-                    height={40}
-                    className="vc-icon"
-                  />
-                  <span className="vc-label">{tx({ fr: 'Mobile', en: 'Mobile', ar: 'الجوال' })}</span>
-                </div>
-                <div className="visual-card vc5">
-                  <Image unoptimized 
-                    src="/images/icons/cloud.svg" 
-                    alt={tx({ fr: 'Solutions cloud - infrastructure ICS GROUPE', en: 'Cloud solutions - ICS GROUPE infrastructure', ar: 'حلول سحابية - بنية ICS GROUPE التحتية' })} 
-                    width={40} 
-                    height={40}
-                    className="vc-icon"
-                  />
-                  <span className="vc-label">{tx({ fr: 'Cloud', en: 'Cloud', ar: 'السحابة' })}</span>
-                </div>
-                <div className="visual-card vc6">
-                  <Image unoptimized 
-                    src="/images/icons/data.svg" 
-                    alt={tx({ fr: 'Data science - analyse de données ICS GROUPE', en: 'Data science - ICS GROUPE data analysis', ar: 'علم البيانات - تحليل بيانات ICS GROUPE' })} 
-                    width={40} 
-                    height={40}
-                    className="vc-icon"
-                  />
-                  <span className="vc-label">{tx({ fr: 'Data', en: 'Data', ar: 'البيانات' })}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ===== WAVE ===== */}
-        <div className="hero-wave">
-          <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-            <path d="M0,40 C360,120 720,0 1080,60 C1260,90 1380,60 1440,40 L1440,120 L0,120 Z" fill="#ffffff" opacity="1"/>
-          </svg>
-        </div>
-      </section>
+      <PageBannerContent
+        pageTitle={{ fr: 'Nos réalisations', en: 'Our work', ar: 'أعمالنا' }}
+        pageCaption={{ fr: 'Des projets de cybersécurité, d’énergie solaire, de réseaux et de développement menés pour nos clients.', en: 'Cybersecurity, solar energy, network and development projects delivered for our clients.', ar: 'مشاريع في الأمن السيبراني والطاقة الشمسية والشبكات والتطوير أنجزناها لعملائنا.' }}
+        image="/images/home/solaire-ferme.webp"
+      />
 
       {/* ============================================
           PORTFOLIO CONTENT
@@ -333,7 +189,7 @@ const PortfolioPage = () => {
         ============================================ */
         .hero-cinematic {
           position: relative;
-          padding: 40px 0 60px;
+          padding: 150px 0 60px;
           background: linear-gradient(145deg, #0A0A2E 0%, #0D2B1A 40%, #1B5E20 100%);
           overflow: hidden;
           min-height: 600px;
@@ -811,7 +667,14 @@ const PortfolioPage = () => {
           border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
+        .cta-section :global(.container) {
+          background: transparent;
+        }
+
         .cta-content {
+          background: #0b2a1a;
+          padding: 40px;
+          border-radius: 20px;
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -827,8 +690,8 @@ const PortfolioPage = () => {
           display: inline-block;
           font-size: 13px;
           font-weight: 500;
-          color: #4CAF50;
-          background: rgba(76, 175, 80, 0.12);
+          color: #86efac;
+          background: rgba(76, 175, 80, 0.2);
           padding: 4px 16px;
           border-radius: 50px;
           margin-bottom: 12px;
@@ -843,7 +706,7 @@ const PortfolioPage = () => {
 
         .cta-text p {
           font-size: 16px;
-          color: rgba(255, 255, 255, 0.55);
+          color: rgba(255, 255, 255, 0.85);
           max-width: 480px;
           line-height: 1.7;
         }
@@ -909,7 +772,7 @@ const PortfolioPage = () => {
 
         @media (max-width: 768px) {
           .hero-cinematic {
-            padding: 60px 0 40px;
+            padding: 130px 0 40px;
             min-height: auto;
           }
 
