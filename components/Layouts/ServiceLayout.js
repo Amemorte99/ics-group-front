@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import PageBannerContent from "../Common/PageBannerContent";
 import { PAGE_SEO } from "../../lib/seoPages";
+import SERVICE_PHOTOS from "../../lib/servicePhotos";
 
 // title/caption (français) servent de repli ; les textes des trois langues viennent de lib/seoPages.js.
 const ServiceLayout = ({ title, caption, children }) => {
@@ -18,6 +19,7 @@ const ServiceLayout = ({ title, caption, children }) => {
       <PageBannerContent
         pageTitle={copy.heading || title}
         pageCaption={copy.caption || caption}
+        image={SERVICE_PHOTOS[router.pathname.split('/').pop()]}
       />
 
       {children}

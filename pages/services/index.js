@@ -6,6 +6,7 @@ import Navbar from '../../components/Layouts/Navbar';
 import Footer from '../../components/Layouts/Footer';
 import PageBannerContent from '../../components/Common/PageBannerContent';
 import services from '../../data/services';
+import SERVICE_PHOTOS from '../../lib/servicePhotos';
 import { useI18n } from '../../lib/i18n';
 
 const ServicesPage = () => {
@@ -55,6 +56,11 @@ const ServicesPage = () => {
               return (
                 <div key={service.id || service.slug} className="service-card-wrapper">
                   <div className="service-card">
+                    {SERVICE_PHOTOS[service.slug] && (
+                      <div className="service-photo">
+                        <img src={SERVICE_PHOTOS[service.slug]} alt="" loading="lazy" width="600" height="320" />
+                      </div>
+                    )}
                     {/* Icône */}
                     <div className="service-icon-wrapper" style={{ background: `${color}15` }}>
                       <i className={`fas ${iconClass}`} style={{ color }}></i>
@@ -237,6 +243,19 @@ const ServicesPage = () => {
           perspective: 1000px;
         }
 
+        .service-photo {
+          margin: -40px -30px 24px;
+          height: 170px;
+          overflow: hidden;
+          border-radius: 20px 20px 0 0;
+          background: #0b2a1a;
+        }
+        .service-photo img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
         .service-card {
           position: relative;
           padding: 40px 30px 35px;

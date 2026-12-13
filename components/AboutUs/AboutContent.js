@@ -1,9 +1,5 @@
 import React, { Component } from 'react';
 import { I18nContext } from '../../lib/i18n';
-import dynamic from 'next/dynamic';
-const ModalVideo = dynamic(() => import('react-modal-video'), {
-    ssr: false
-});
 
 class AboutContent extends Component {
     static contextType = I18nContext;
@@ -35,29 +31,12 @@ class AboutContent extends Component {
                         <div className="col-lg-6 col-md-12">
                             <div className="about-image">
                                 <img 
-                                    src="https://static.vecteezy.com/system/resources/previews/033/836/684/non_2x/digital-transformation-and-technological-revolution-concept-businessman-use-magnifying-search-missing-puzzle-and-surrounding-with-digital-icon-flat-modern-illustration-vector.jpg" 
-                                    alt={tx({ fr: "ICS GROUPE - Transformation digitale et énergétique", en: "ICS GROUPE - Digital and energy transformation", ar: "ICS GROUPE - التحول الرقمي والطاقي" })} 
+                                    src="/images/home/professionnels.webp" 
+                                    alt={tx({ fr: "Deux professionnels ICS GROUPE", en: "Two ICS GROUPE professionals", ar: "اثنان من محترفي ICS GROUPE" })} className="img-fluid rounded shadow" 
                                 />
-
-                                <div
-                                    onClick={(e) => { e.preventDefault(); this.openModal(); }}
-                                    className="video-btn"
-                                > 
-                                    <i className="fas fa-play"></i>
-                                </div>
                             </div>
                         </div>
                     </div>
-
-                    {/* Changez l'ID de la vidéo YouTube quand vous aurez votre vidéo de présentation */}
-                    {this.state.isOpen && (
-                        <ModalVideo 
-                            channel='youtube' 
-                            isOpen={this.state.isOpen} 
-                            videoId='szuchBiLrEM'  // À remplacer par votre vidéo
-                            onClose={() => this.setState({ isOpen: false })} 
-                        />
-                    )}
                 </div>
             </div>
         );
