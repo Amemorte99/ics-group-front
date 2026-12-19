@@ -4,6 +4,7 @@ import SEO from '../../components/SEO';
 import Link from 'next/link';
 import Navbar from '../../components/Layouts/Navbar';
 import Footer from '../../components/Layouts/Footer';
+import PageBannerContent from '../../components/Common/PageBannerContent';
 import { blogApi } from '../../utils/api';
 import { useI18n } from '../../lib/i18n';
 
@@ -62,69 +63,11 @@ export default function BlogPage({ posts = [], error = '' }) {
       <Navbar />
 
       {/* ===== HERO CINÉMATIQUE ===== */}
-      <section className="hero-cinematic">
-        <div className="hero-particles" id="particles"></div>
-        <div className="hero-glow"></div>
-        <div className="container">
-          <div className="hero-wrapper">
-            <div className="hero-text pt-5">
-              <div className="hero-badge pt-4">
-                <span className="badge-dot"></span>
-                {tx({ fr: 'Notre blog', en: 'Our blog', ar: 'مدونتنا' })}
-              </div>
-              <h1 className="hero-title">
-                <span className="title-line">{tx({ fr: 'Là où la', en: 'Where', ar: 'حيث' })}</span>
-                <span className="title-gradient">{tx({ fr: 'cybersécurité', en: 'cybersecurity', ar: 'الأمن السيبراني' })}</span>
-                <span className="title-line">{tx({ fr: "rencontre l'innovation", en: 'meets innovation', ar: 'يلتقي بالابتكار' })}</span>
-              </h1>
-              <p className="hero-desc">
-                {tx({
-                  fr: "Des analyses profondes, des stratégies concrètes et une vision prospective pour naviguer dans l'ère numérique.",
-                  en: 'In-depth analysis, concrete strategies and a forward-looking vision to navigate the digital age.',
-                  ar: 'تحليلات معمّقة واستراتيجيات عملية ورؤية استشرافية للإبحار في العصر الرقمي.',
-                })}
-              </p>
-              <div className="hero-cta">
-                <a href="#articles" className="cta-primary">
-                  {tx({ fr: 'Explorer les articles', en: 'Explore articles', ar: 'استكشفوا المقالات' })}
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </a>
-                <span className="cta-secondary">
-                  <span className="cta-stats" id="articleCount">{posts.length}</span>
-                  {tx({ fr: 'articles disponibles', en: 'articles available', ar: 'مقالات متاحة' })}
-                </span>
-              </div>
-            </div>
-            <div className="hero-visual">
-              <div className="floating-cards">
-                <div className="float-card c1">
-                  <span className="card-icon">🔒</span>
-                  <span>{tx({ fr: 'Sécurité', en: 'Security', ar: 'الأمن' })}</span>
-                </div>
-                <div className="float-card c2">
-                  <span className="card-icon">☁️</span>
-                  <span>Cloud</span>
-                </div>
-                <div className="float-card c3">
-                  <span className="card-icon">🤖</span>
-                  <span>{tx({ fr: 'IA', en: 'AI', ar: 'الذكاء الاصطناعي' })}</span>
-                </div>
-                <div className="float-card c4">
-                  <span className="card-icon">📊</span>
-                  <span>Data</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="hero-wave">
-          <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-            <path d="M0,40 C360,120 720,0 1080,60 C1260,90 1380,60 1440,40 L1440,120 L0,120 Z" fill="#ffffff" opacity="1"/>
-          </svg>
-        </div>
-      </section>
+      <PageBannerContent
+        pageTitle={{ fr: 'Actualités', en: 'News', ar: 'الأخبار' }}
+        pageCaption={{ fr: 'Cybersécurité, énergie, réseaux et numérique : nos analyses et conseils.', en: 'Cybersecurity, energy, networks and digital: our insights and advice.', ar: 'الأمن السيبراني والطاقة والشبكات والرقمنة: تحليلاتنا ونصائحنا.' }}
+        image="/images/home/securite-supervision.webp"
+      />
 
       {/* ===== FILTER BAR AMÉLIORÉE ===== */}
       <div className="filter-bar" id="articles">

@@ -2,7 +2,7 @@ import SEO from '../components/SEO';
 import Link from 'next/link';
 import Navbar from '../components/Layouts/Navbar';
 import PageBannerContent from '../components/Common/PageBannerContent';
-import AccountCreateArea from '../components/Common/AccountCreateArea';
+import HomeCTA from '../components/Home/HomeCTA';
 import Footer from '../components/Layouts/Footer';
 import { useI18n } from '../lib/i18n';
 import { faq } from '../data/legal';
@@ -36,7 +36,7 @@ const Faq = () => {
         </div>
       </section>
 
-      <AccountCreateArea />
+      <HomeCTA />
       <Footer />
 
       <style jsx>{`
