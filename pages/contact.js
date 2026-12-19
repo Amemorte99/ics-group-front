@@ -65,7 +65,7 @@ class Contact extends Component {
                 <style jsx>{`
                     .cta-section {
                         padding: 80px 0;
-                        background: linear-gradient(145deg, #0A0A2E 0%, #0D2B1A 50%, #1B5E20 100%);
+                        background: #0B2A1A;
                     }
 
                     .container {
