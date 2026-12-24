@@ -46,7 +46,7 @@ export default function SEO({
   const preset = PAGE_SEO[normalized] || {};
   const defaultTitle = tx(rawTitle ?? preset.title);
   const defaultDescription = tx(rawDescription ?? preset.description ?? undefined) || tx(DEFAULT_DESCRIPTION);
-  const defaultKeywords = tx(rawKeywords);
+  const defaultKeywords = tx(rawKeywords ?? preset.keywords);
 
   // Les réglages saisis dans le back office priment sur les valeurs par défaut de la page.
   // Réglages du back office : chemin tel quel en français, préfixé par la langue (/en/contact) sinon.

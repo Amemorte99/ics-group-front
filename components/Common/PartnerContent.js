@@ -26,14 +26,6 @@ class PartnerContent extends Component {
                 description: 'Expert en infrastructure réseau'
             },
             {
-                id: 3,
-                name: 'Fortinet',
-                logo: 'https://download.logo.wine/logo/Fortinet/Fortinet-Logo.wine.png',
-                website: 'https://www.fortinet.com',
-                category: 'Cybersécurité',
-                description: 'Solutions de sécurité avancées'
-            },
-            {
                 id: 4,
                 name: 'Schneider Electric',
                 logo: 'https://logos-world.net/wp-content/uploads/2023/02/Schneider-Electric-Logo.png',
