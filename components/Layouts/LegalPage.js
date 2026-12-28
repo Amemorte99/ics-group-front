@@ -41,6 +41,16 @@ const LegalPage = ({ path, title, caption, content }) => {
       </div>
 
       <Footer />
+
+      <style jsx>{`
+        .main-text-content { max-width: 820px; margin: 0 auto; color: #2b3b34; font-size: 16px; line-height: 1.8; }
+        .main-text-content :global(h3) { font-size: 22px; font-weight: 800; color: #0b2a1a; margin: 36px 0 10px; padding-top: 24px; border-top: 1px solid #dde8e0; }
+        .main-text-content :global(section:first-of-type h3) { border-top: 0; padding-top: 0; }
+        .main-text-content :global(p) { color: #44554d; }
+        .main-text-content :global(a) { color: #0f7a36; font-weight: 600; }
+        .main-text-content :global(ul) { padding-left: 22px; margin: 8px 0 12px; }
+        .main-text-content :global(li) { margin-bottom: 6px; color: #44554d; }
+      `}</style>
     </>
   );
 };

@@ -179,7 +179,7 @@ export default function AdminLogin() {
           justify-content: center;
           padding: 20px;
           position: relative;
-          background: #0A0A1A;
+          background: #0B2A1A;
           font-family: 'Inter', -apple-system, sans-serif;
           overflow: hidden;
         }
@@ -221,7 +221,7 @@ export default function AdminLogin() {
         .c3 {
           width: 300px;
           height: 300px;
-          background: #0A0A2E;
+          background: #0B2A1A;
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
