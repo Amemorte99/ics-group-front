@@ -156,6 +156,24 @@ export const faq = {
   ),
   items: [
     {
+      q: t("Installez-vous des panneaux solaires à N'Djamena et dans tout le Tchad ?", "Do you install solar panels in N'Djamena and across Chad?", 'هل تركّبون ألواحًا شمسية في إنجامينا وفي كل أنحاء تشاد؟'),
+      a: t("Oui. Nous étudions votre besoin, installons les panneaux, onduleurs et batteries, puis assurons la maintenance, à N'Djamena et dans le reste du Tchad. Contactez-nous pour une étude de votre site.",
+           "Yes. We assess your needs, install panels, inverters and batteries, then handle maintenance, in N'Djamena and elsewhere in Chad. Contact us for a site assessment.",
+           'نعم. ندرس احتياجكم ونركّب الألواح والمحوّلات والبطاريات ثم نتولى الصيانة في إنجامينا وبقية أنحاء تشاد. تواصلوا معنا لدراسة موقعكم.'),
+    },
+    {
+      q: t('Comment protéger mon entreprise contre les cyberattaques au Tchad ?', 'How can I protect my business against cyberattacks in Chad?', 'كيف أحمي شركتي من الهجمات السيبرانية في تشاد؟'),
+      a: t("Commencez par un audit de sécurité : il identifie les failles de vos systèmes. Nous mettons ensuite en place la protection (pare-feu, sauvegardes, accès sécurisés) et formons vos équipes.",
+           'Start with a security audit to identify the weaknesses in your systems. We then put protection in place (firewalls, backups, secure access) and train your teams.',
+           'ابدؤوا بتدقيق أمني يحدد ثغرات أنظمتكم. ثم نضع الحماية (جدران حماية ونسخ احتياطية ووصول آمن) ونكوّن فرقكم.'),
+    },
+    {
+      q: t("Où se trouve ICS GROUPE à N'Djamena ?", 'Where is ICS GROUPE located in N\'Djamena?', 'أين يقع مقر ICS GROUPE في إنجامينا؟'),
+      a: t("Notre siège est situé Rue de Corniche, Sabangali, N'Djamena (Tchad). Vous pouvez nous appeler au +235 64 78 88 31 ou nous écrire par WhatsApp et par e-mail.",
+           "Our head office is on Rue de Corniche, Sabangali, N'Djamena (Chad). Call us on +235 64 78 88 31 or write to us on WhatsApp or by email.",
+           'مقرنا في شارع الكورنيش، سابانغالي، إنجامينا (تشاد). اتصلوا بنا على +235 64 78 88 31 أو راسلونا عبر واتساب أو البريد الإلكتروني.'),
+    },
+    {
       q: t('Quels services propose ICS GROUPE ?', 'Which services does ICS GROUPE offer?', 'ما الخدمات التي تقدمها ICS GROUPE؟'),
       a: t("Cybersécurité, énergies renouvelables (solaire), sites web et applications mobiles, réseaux et télécommunications, analyse de données, marketing digital, design graphique et communication, ainsi que consulting et formations.",
            'Cybersecurity, renewable energy (solar), websites and mobile apps, networks and telecommunications, data analysis, digital marketing, graphic design and communication, as well as consulting and training.',

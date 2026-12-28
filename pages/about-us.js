@@ -5,6 +5,7 @@ import PageBannerContent from '../components/Common/PageBannerContent';
 import AboutContent from '../components/AboutUs/AboutContent';
 import TeamMember from '../components/AboutUs/TeamMember';
 import PartnerContent from '../components/Common/PartnerContent';
+import Brands from '../components/Common/Brands';
 import Footer from '../components/Layouts/Footer';
 import Link from 'next/link';
 import { I18nContext } from '../lib/i18n';
@@ -27,6 +28,8 @@ class AboutUs extends Component {
                 <AboutContent />
 
                 <TeamMember />
+
+                <Brands />
 
                 <PartnerContent />
 
@@ -61,4 +64,4 @@ class AboutUs extends Component {
     }
 }
 
-export default AboutUs;
+export default AboutUs;
