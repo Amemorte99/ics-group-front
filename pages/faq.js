@@ -1,5 +1,6 @@
 import SEO from '../components/SEO';
 import Link from 'next/link';
+import Head from 'next/head';
 import Navbar from '../components/Layouts/Navbar';
 import PageBannerContent from '../components/Common/PageBannerContent';
 import HomeCTA from '../components/Home/HomeCTA';
@@ -10,9 +11,22 @@ import { faq } from '../data/legal';
 const Faq = () => {
   const { tx, t } = useI18n();
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.items.map((item) => ({
+      '@type': 'Question',
+      name: tx(item.q),
+      acceptedAnswer: { '@type': 'Answer', text: tx(item.a) },
+    })),
+  };
+
   return (
     <>
       <SEO path="/faq" />
+      <Head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      </Head>
       <Navbar />
 
       <PageBannerContent
