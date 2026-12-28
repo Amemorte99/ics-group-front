@@ -1,9 +1,22 @@
 import React, { Component } from 'react';
 import Link from 'next/link';
 import { I18nContext } from '../../lib/i18n';
+import { partnerApi } from '../../utils/api';
 
 class PartnerContent extends Component {
     static contextType = I18nContext;
+
+    // Partenaires gérés dans le back office (logo, site, catégorie), en plus des clients locaux ci-dessous.
+    state = { apiPartners: [] };
+
+    componentDidMount() {
+        partnerApi.getAll()
+            .then((res) => {
+                const list = Array.isArray(res.data) ? res.data : res.data?.data || [];
+                this.setState({ apiPartners: list.filter((p) => p && p.name) });
+            })
+            .catch(() => {});
+    }
 
     render() {
         const { tx } = this.context;
@@ -114,11 +127,11 @@ class PartnerContent extends Component {
                     <div className="section-header">
                         <div className="header-badge">
                             <span className="badge-dot"></span>
-                            {tx({ fr: 'Nos clients', en: 'Our clients', ar: 'عملاؤنا' })}
+                            {tx({ fr: 'Partenaires et clients', en: 'Partners and clients', ar: 'الشركاء والعملاء' })}
                         </div>
                         <h2 className="section-title">
-                            {tx({ fr: 'Des entreprises qui nous', en: 'Companies that', ar: 'شركات تضع' })}<br />
-                            <span className="highlight">{tx({ fr: 'font confiance', en: 'trust us', ar: 'ثقتها فينا' })}</span>
+                            {tx({ fr: 'Des partenaires qui nous', en: 'Partners that', ar: 'شركاء يضعون' })}<br />
+                            <span className="highlight">{tx({ fr: 'font confiance', en: 'trust us', ar: 'ثقتهم بنا' })}</span>
                         </h2>
                         <div className="section-divider">
                             <span className="divider-line"></span>
@@ -127,17 +140,17 @@ class PartnerContent extends Component {
                         </div>
                         <p className="section-description">
                             {tx({
-                                fr: 'Des organisations au Tchad nous confient leurs projets de réseaux, d\'énergie et de sécurité.',
-                                en: 'Organizations in Chad trust us with their network, energy and security projects.',
-                                ar: 'مؤسسات في تشاد تثق بنا في مشاريع الشبكات والطاقة والأمن.',
+                                fr: 'Des partenaires technologiques et des organisations au Tchad nous font confiance pour leurs projets de réseaux, d\'énergie et de sécurité.',
+                                en: 'Technology partners and organizations in Chad trust us with their network, energy and security projects.',
+                                ar: 'شركاء تقنيون ومؤسسات في تشاد يثقون بنا في مشاريع الشبكات والطاقة والأمن.',
                             })}
                         </p>
                     </div>
 
                     {/* Grille partenaires */}
                     <div className="partners-grid">
-                        {partners.filter((partner) => partner.logo.startsWith('/')).map((partner) => (
-                            <div key={partner.id} className="partner-card">
+                        {[...this.state.apiPartners.map((p) => ({ ...p, logo: p.logo || p.logoAlt || '', website: p.website || '#' })), ...partners.filter((partner) => partner.logo.startsWith('/'))].map((partner) => (
+                            <div key={`${partner.name}-${partner.id}`} className="partner-card">
                                 <a 
                                     href={partner.website} 
                                     target="_blank" 
@@ -145,12 +158,16 @@ class PartnerContent extends Component {
                                     className="partner-link"
                                 >
                                     <div className="partner-logo-box">
-                                        <img 
-                                            src={partner.logo} 
-                                            alt={partner.name}
-                                            className="partner-logo"
-                                            loading="lazy"
-                                        />
+                                        {partner.logo ? (
+                                            <img 
+                                                src={partner.logo} 
+                                                alt={partner.name}
+                                                className="partner-logo"
+                                                loading="lazy"
+                                            />
+                                        ) : (
+                                            <span className="partner-wordmark">{partner.name}</span>
+                                        )}
                                         <div className="partner-overlay">
                                             <span className="overlay-category">{tx(categoryNames[partner.category] || partner.category)}</span>
                                             <span className="overlay-name">{partner.name}</span>
@@ -406,6 +423,8 @@ class PartnerContent extends Component {
                         text-decoration: none;
                         display: block;
                     }
+
+                    .partner-wordmark { font-size: 20px; font-weight: 800; color: #10201a; text-align: center; padding: 0 8px; }
 
                     .partner-logo-box {
                         position: relative;
