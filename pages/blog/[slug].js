@@ -211,7 +211,7 @@ const ArticleHero = ({ post }) => {
       .hero-section {
         position: relative;
         height: 75vh;
-        min-height: 500px;
+        min-height: 560px;
         max-height: 800px;
         overflow: hidden;
         display: flex;
@@ -238,19 +238,20 @@ const ArticleHero = ({ post }) => {
       }
       .hero-gradient {
         position: absolute;
+        z-index: 1;
         inset: 0;
         background: linear-gradient(
           135deg,
-          rgba(0, 0, 0, 0.85) 0%,
-          rgba(0, 0, 0, 0.5) 40%,
-          rgba(0, 0, 0, 0.2) 100%
+          rgba(11, 42, 26, 0.94) 0%,
+          rgba(11, 42, 26, 0.72) 55%,
+          rgba(11, 42, 26, 0.45) 100%
         );
       }
       .hero-content {
         position: relative;
         z-index: 2;
         width: 100%;
-        padding: 0 20px;
+        padding: 130px 20px 40px;
       }
       .hero-inner {
         max-width: 800px;
@@ -268,15 +269,14 @@ const ArticleHero = ({ post }) => {
         gap: 12px;
         flex-wrap: wrap;
         margin-bottom: 20px;
-        color: rgba(255, 255, 255, 0.7);
+        color: rgba(255, 255, 255, 0.92);
         font-size: 14px;
       }
       .hero-category {
-        background: rgba(76, 175, 80, 0.2);
-        backdrop-filter: blur(10px);
+        background: rgba(34, 197, 94, 0.22);
         padding: 4px 16px;
         border-radius: 50px;
-        color: #4CAF50;
+        color: #bbf7d0;
         font-weight: 500;
         font-size: 13px;
         text-transform: uppercase;
@@ -439,24 +439,24 @@ const ArticleContent = ({ post }) => {
       .article-body {
         font-size: 1.15rem;
         line-height: 1.9;
-        color: #1a1a2e;
+        color: #2b3b34;
       }
-      .article-body h1, .article-body h2, .article-body h3 {
+      .article-body :global(h1), .article-body :global(h2), .article-body :global(h3) {
         margin-top: 2.4rem;
         margin-bottom: 1rem;
         font-weight: 700;
-        color: #0A0A2E;
+        color: #0B2A1A;
         letter-spacing: -0.01em;
       }
-      .article-body h2 { font-size: 1.8rem; }
-      .article-body h3 { font-size: 1.4rem; }
-      .article-body p { margin-bottom: 1.4rem; }
-      .article-body ul, .article-body ol {
+      .article-body :global(h2) { font-size: 1.8rem; }
+      .article-body :global(h3) { font-size: 1.4rem; }
+      .article-body :global(p) { margin-bottom: 1.4rem; }
+      .article-body :global(ul), .article-body :global(ol) {
         margin-bottom: 1.4rem;
         padding-left: 1.5rem;
       }
-      .article-body li { margin-bottom: 0.5rem; }
-      .article-body blockquote {
+      .article-body :global(li) { margin-bottom: 0.5rem; }
+      .article-body :global(blockquote) {
         border-left: 4px solid #4CAF50;
         padding: 1.2rem 1.8rem;
         margin: 2rem 0;
@@ -466,7 +466,7 @@ const ArticleContent = ({ post }) => {
         color: #4a4d5e;
         font-size: 1.05rem;
       }
-      .article-body code {
+      .article-body :global(code) {
         background: #f0f2f5;
         padding: 0.2rem 0.6rem;
         border-radius: 4px;
@@ -474,7 +474,7 @@ const ArticleContent = ({ post }) => {
         font-family: 'Courier New', monospace;
         color: #1B5E20;
       }
-      .article-body pre {
+      .article-body :global(pre) {
         background: #0A0A1A;
         color: #e4e4e4;
         padding: 1.5rem;
@@ -483,7 +483,7 @@ const ArticleContent = ({ post }) => {
         margin: 1.5rem 0;
         font-size: 0.9rem;
       }
-      .article-body img {
+      .article-body :global(img) {
         max-width: 100%;
         height: auto;
         border-radius: 16px;
@@ -565,8 +565,8 @@ const ArticleContent = ({ post }) => {
       @media (max-width: 768px) {
         .content-section { padding: 40px 0 60px; }
         .article-body { font-size: 1rem; }
-        .article-body h2 { font-size: 1.4rem; }
-        .article-body h3 { font-size: 1.2rem; }
+        .article-body :global(h2) { font-size: 1.4rem; }
+        .article-body :global(h3) { font-size: 1.2rem; }
         .article-footer { flex-direction: column; align-items: stretch; }
         .back-btn { justify-content: center; }
         .share-section { justify-content: center; }
